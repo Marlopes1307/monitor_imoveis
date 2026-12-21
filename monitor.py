@@ -1,4 +1,5 @@
 import sqlite3
+import os
 import time
 import threading
 import webbrowser
@@ -758,23 +759,18 @@ def painel_html():
     """
 @app.get("/", response_class=HTMLResponse)
 def painel_html(admin: str = Depends(verificar_admin)):
-    # ... mantém todo o HTML do painel igual ...
+    pass
 
 @app.get("/api/leads")
 def listar_leads(admin: str = Depends(verificar_admin)):
-    # ... mantém o código igual ...
+    pass
 
 @app.get("/api/leads/exportar-excel")
 def exportar_leads_excel(admin: str = Depends(verificar_admin)):
-    # ... mantém o código igual ...
-
-def abrir_navegador():
-    time.sleep(1.2)
-    webbrowser.open("http://127.0.0.1:8001")
-
-import os
+    pass
 
 if __name__ == "__main__":
     threading.Thread(target=loop_monitor_automatico, daemon=True).start()
-    port = int(os.environ.get("PORT", 8001))
-    uvicorn.run(app, host="0.0.0.0", port=port)
+    porta = int(os.environ.get("PORT", 8001))
+    uvicorn.run(app, host="0.0.0.0", port=porta)
+
